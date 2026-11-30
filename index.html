@@ -1,13 +1,225 @@
 <!doctype html>
-<html lang="en">
+<html lang="id">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>tugas-paw-6</title>
+    <title>TaskKuliah Manager — Pengembangan Aplikasi Web</title>
   </head>
   <body>
-    <div id="app"></div>
+    <div class="container">
+      <header class="app-header">
+        <div>
+          <span id="course-badge" class="badge">Pengembangan Aplikasi Web</span>
+          <h1 id="app-title">TaskKuliah Manager</h1>
+          <p id="app-meta" class="subtitle">Memuat konfigurasi...</p>
+        </div>
+        <div class="version-pill" id="app-version">v1.0.0</div>
+      </header>
+
+      <section class="stats-grid" aria-label="Ringkasan Tugas">
+        <div class="stat-card">
+          <span class="stat-label">Total Tugas</span>
+          <strong id="stat-total" class="stat-value">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Belum Selesai</span>
+          <strong id="stat-pending" class="stat-value text-warning">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Selesai</span>
+          <strong id="stat-completed" class="stat-value text-success">0</strong>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Estimasi Waktu</span>
+          <strong id="stat-hours" class="stat-value">0 Jam</strong>
+        </div>
+      </section>
+
+      <main class="main-layout">
+        <section class="card form-section">
+          <h2 id="form-heading">Tambah Tugas Kuliah</h2>
+          <form id="task-form">
+            <div class="form-group">
+              <label for="course">Mata Kuliah</label>
+              <input
+                type="text"
+                id="course"
+                placeholder="Contoh: Pengembangan Aplikasi Web"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="title">Judul Tugas</label>
+              <input
+                type="text"
+                id="title"
+                placeholder="Contoh: Implementasi TypeScript & Vite"
+                required
+              />
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="deadline">Deadline</label>
+                <input type="date" id="deadline" required />
+              </div>
+
+              <div class="form-group">
+                <label for="estimatedHours">Estimasi (Jam)</label>
+                <input
+                  type="number"
+                  id="estimatedHours"
+                  min="0.5"
+                  max="100"
+                  step="0.5"
+                  value="2"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="priority">Prioritas</label>
+              <select id="priority">
+                <option value="Rendah">Rendah</option>
+                <option value="Sedang" selected>Sedang</option>
+                <option value="Tinggi">Tinggi</option>
+              </select>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" id="submit-btn" class="btn btn-primary">
+                Simpan Tugas
+              </button>
+              <button
+                type="button"
+                id="cancel-edit-btn"
+                class="btn btn-secondary hidden"
+              >
+                Batal Edit
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section class="card list-section">
+          <div class="list-toolbar">
+            <h2>Daftar Tugas Kuliah</h2>
+            <div class="filter-group" id="filter-buttons">
+              <button type="button" class="filter-btn active" data-filter="Semua">
+                Semua
+              </button>
+              <button type="button" class="filter-btn" data-filter="Belum Selesai">
+                Belum Selesai
+              </button>
+              <button type="button" class="filter-btn" data-filter="Selesai">
+                Selesai
+              </button>
+            </div>
+          </div>
+
+          <div class="search-box">
+            <input
+              type="text"
+              id="search-input"
+              placeholder="Cari judul tugas atau mata kuliah..."
+            />
+          </div>
+
+          <div id="task-list" class="task-list"></div>
+        </section>
+      </main>
+
+      <section class="card docs-section">
+        <h2>Dokumentasi Teknis Pengembangan Aplikasi</h2>
+        <p class="docs-intro">
+          Ringkasan arsitektur dan alat pengembangan yang digunakan dalam
+          pembangunan aplikasi ini:
+        </p>
+
+        <div class="docs-grid">
+          <article class="doc-item">
+            <h3>1. Git dan GitHub</h3>
+            <p>
+              <strong>Git</strong> berfungsi sebagai sistem kontrol versi
+              terdistribusi untuk melacak riwayat perubahan kode melalui
+              <em>commit</em> dan isolasi fitur menggunakan <em>branch</em>.
+              <strong>GitHub</strong> menjadi repositori jarak jauh
+              (<em>remote</em>) untuk kolaborasi, <em>Pull Request</em>,
+              peninjauan kode, serta penyelesaian <em>merge conflict</em>
+              sebelum kode digabungkan ke <em>branch</em> utama.
+            </p>
+          </article>
+
+          <article class="doc-item">
+            <h3>2. npm (Node Package Manager)</h3>
+            <p>
+              <strong>npm</strong> mengelola pustaka pihak ketiga melalui
+              <code>package.json</code> dan menjalankan skrip otomatisasi
+              (<code>dev</code>, <code>build</code>, <code>preview</code>).
+              Paket dibagi menjadi <code>dependencies</code> (dibutuhkan saat
+              aplikasi berjalan di produksi) dan <code>devDependencies</code>
+              (alat bantu saat pengembangan seperti TypeScript dan Vite),
+              dengan versi diatur menggunakan standar
+              <strong>Semantic Versioning</strong> (<code>MAJOR.MINOR.PATCH</code>).
+            </p>
+          </article>
+
+          <article class="doc-item">
+            <h3>3. TypeScript</h3>
+            <p>
+              <strong>TypeScript</strong> menambahkan sistem pengetikan statis
+              (<em>static typing</em>) di atas JavaScript menggunakan
+              <em>primitive types</em>, <em>array</em>, <em>interface</em>,
+              <em>type alias</em>, <em>union type</em>, dan <em>generics</em>.
+              Hal ini mencegah galat tipe data sejak tahap penulisan kode
+              sebelum aplikasi dijalankan di browser.
+            </p>
+          </article>
+
+          <article class="doc-item">
+            <h3>4. Vite</h3>
+            <p>
+              <strong>Vite</strong> berperan sebagai <em>build tool</em> modern
+              yang menyediakan <em>development server</em> super cepat berbasis
+              native ES Modules serta mengemas aset produksi menjadi berkas
+              statis yang teroptimasi.
+            </p>
+          </article>
+
+          <article class="doc-item">
+            <h3>5. Environment Variables (.env)</h3>
+            <p>
+              File <code>.env</code> menyimpan konfigurasi spesifik lingkungan
+              seperti judul dan versi aplikasi tanpa menuliskannya secara keras
+              (<em>hardcode</em>) di dalam kode sumber. File <code>.env</code>
+              dikecualikan melalui <code>.gitignore</code> sementara
+              <code>.env.example</code> dibagikan sebagai templat aman tanpa
+              menyertakan kredensial rahasia.
+            </p>
+          </article>
+
+          <article class="doc-item">
+            <h3>6. Compiler, Transpiler, dan Bundler</h3>
+            <p>
+              <strong>Compiler/Transpiler</strong> (<code>tsc</code> dan
+              <code>esbuild</code>) memvalidasi tipe data lalu menerjemahkan
+              kode TypeScript modern menjadi JavaScript standar yang dipahami
+              browser. Selanjutnya, <strong>Bundler</strong> (Rollup pada
+              <code>vite build</code>) menggabungkan seluruh modul TypeScript,
+              CSS, dan aset menjadi berkas <em>bundle</em> ringkas yang siap
+              diunggah ke server produksi.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <footer class="app-footer">
+        <p id="footer-text">Dibangun dengan TypeScript &amp; Vite</p>
+      </footer>
+    </div>
+
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>
